@@ -1,0 +1,454 @@
+/* Google Font */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+/* ---------- Home Menu ---------- */
+
+.menu{
+    width:80%;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.menu-btn{
+
+    width:220px;
+
+    text-decoration:none;
+
+    background:#3498db;
+
+    color:white;
+
+    padding:18px;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.menu-btn:hover{
+
+    background:#217dbb;
+
+    transform:translateY(-4px);
+}
+
+.logout-btn{
+
+    width:220px;
+
+    text-decoration:none;
+
+    background:#e74c3c;
+
+    color:white;
+
+    padding:18px;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.logout-btn:hover{
+
+    background:#c0392b;
+
+    transform:translateY(-4px);
+}
+/* ---------------- Login Page ---------------- */
+
+.login-body{
+    background:linear-gradient(135deg,#0f4c81,#5dade2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-container{
+    width:400px;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.login-container h1{
+    color:#0f4c81;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:gray;
+    margin-bottom:25px;
+}
+
+.login-container input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.login-container input:focus{
+    border:2px solid #0f4c81;
+    outline:none;
+}
+
+.login-container button{
+    width:100%;
+    padding:12px;
+    background:#0f4c81;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+.login-container button:hover{
+    background:#083358;
+}
+
+.error{
+    color:red;
+    margin-bottom:10px;
+}
+
+.login-footer{
+    margin-top:20px;
+    color:gray;
+    font-size:14px;
+}
+
+/* ---------------- Home Page ---------------- */
+
+body{
+    background:#f4f7fb;
+}
+
+.home-container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    text-align:center;
+}
+
+.home-container h1{
+    color:#0f4c81;
+    margin-bottom:10px;
+}
+
+.home-container h2{
+    margin-bottom:10px;
+}
+
+.home-container p{
+    color:#555;
+    margin-bottom:30px;
+}
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    text-decoration:none;
+    background:white;
+    color:#333;
+    padding:25px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:500;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:#0f4c81;
+    color:white;
+}
+
+.logout{
+    background:#dc3545;
+    color:white;
+}
+
+.logout:hover{
+    background:#b02a37;
+}
+
+/* ---------------- Dashboard ---------------- */
+
+.dashboard{
+    width:90%;
+    margin:auto;
+    padding:30px;
+}
+
+.dashboard h1{
+    text-align:center;
+    color:#0f4c81;
+    margin-bottom:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 12px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.stat-card h2{
+    color:#0f4c81;
+}
+
+.stat-card p{
+    font-size:28px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* ---------------- Tables ---------------- */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+}
+
+table th{
+    background:#0f4c81;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+table tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+/* ---------------- Forms ---------------- */
+
+form{
+    width:60%;
+    margin:auto;
+}
+
+form input,
+form select,
+form textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+form button{
+    background:#0f4c81;
+    color:white;
+    padding:12px;
+    border:none;
+    width:100%;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+form button:hover{
+    background:#083358;
+}
+
+/* ---------------- Buttons ---------------- */
+
+.btn{
+    display:inline-block;
+    padding:10px 20px;
+    border-radius:6px;
+    text-decoration:none;
+    color:white;
+}
+
+.edit{
+    background:green;
+}
+
+.delete{
+    background:red;
+}
+
+.view{
+    background:#0f4c81;
+}
+
+/* ---------------- Footer ---------------- */
+
+footer{
+    text-align:center;
+    margin-top:40px;
+    padding:15px;
+    color:gray;
+}
+/* -------------------------
+   Add Employee Form
+-------------------------- */
+
+.form-container{
+    width:60%;
+    margin:40px auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.form-container h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0d6efd;
+}
+
+.form-container label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+.save-btn{
+    background:#198754;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.save-btn:hover{
+    background:#157347;
+}
+
+.back-btn{
+    background:#6c757d;
+    color:white;
+    padding:12px 20px;
+    border-radius:6px;
+    text-decoration:none;
+    margin-left:10px;
+}
+
+.back-btn:hover{
+    background:#5a6268;
+}
+.edit-btn{
+    background:#0d6efd;
+    color:white;
+    padding:6px 12px;
+    text-decoration:none;
+    border-radius:5px;
+    margin-right:5px;
+}
+
+.edit-btn:hover{
+    background:#0b5ed7;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+    padding:6px 12px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.delete-btn:hover{
+    background:#bb2d3b;
+}
+.view-btn{
+     background:#27ae60;
+     color:white;
+     padding:8px 15px;
+     border-radius:5px;
+     text-decoration:none;
+     margin-right:5px;
+}
+.view-btn:hover{
+
+    background:#1e8449;
+}
+.back-btn{
+    background:#3498db;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.back-btn:hover{
+    background:#2980b9;
+}
+
+.view-btn{
+    background:#27ae60;
+    color:white;
+    padding:8px 15px;
+    border-radius:5px;
+    text-decoration:none;
+    margin-right:5px;
+}
+
+.view-btn:hover{
+    background:#1e8449;
+}

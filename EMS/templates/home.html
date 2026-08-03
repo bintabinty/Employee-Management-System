@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Employee Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="home-container">
+
+    <h1>Employee Management System</h1>
+
+    <h2>Welcome, Admin 👋</h2>
+
+<p>Select an option below to continue.</p>
+    <div class="menu">
+
+    <a href="/dashboard" class="menu-btn">
+        📊 Dashboard
+    </a>
+
+    <a href="/add" class="menu-btn">
+        ➕ Add Employee
+    </a>
+
+    <a href="/view" class="menu-btn">
+        👥 View Employees
+    </a>
+
+    <a href="/search" class="menu-btn">
+        🔍 Search Employee
+    </a>
+
+    <a href="/logout" class="logout-btn">
+        🚪 Logout
+    </a>
+
+</div>
+
+   
+
+</div>
+
+</body>
+</html>

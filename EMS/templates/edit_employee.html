@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Employee</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Edit Employee</h1>
+
+    <form method="POST">
+
+        <label>Employee ID</label>
+        <input type="text" name="id" value="{{ employee[0] }}" readonly>
+
+        <label>Employee Name</label>
+        <input type="text" name="name" value="{{ employee[1] }}" required>
+
+        <label>Gender</label>
+        <select name="gender">
+
+            <option {% if employee[2]=="Male" %}selected{% endif %}>Male</option>
+
+            <option {% if employee[2]=="Female" %}selected{% endif %}>Female</option>
+
+            <option {% if employee[2]=="Other" %}selected{% endif %}>Other</option>
+
+        </select>
+
+        <label>Department</label>
+
+<select name="department" required>
+
+    <option value="HR" {% if employee[3] == "HR" %}selected{% endif %}>HR</option>
+
+    <option value="IT" {% if employee[3] == "IT" %}selected{% endif %}>IT</option>
+
+    <option value="Finance" {% if employee[3] == "Finance" %}selected{% endif %}>Finance</option>
+
+    <option value="Sales" {% if employee[3] == "Sales" %}selected{% endif %}>Sales</option>
+
+    <option value="Marketing" {% if employee[3] == "Marketing" %}selected{% endif %}>Marketing</option>
+
+</select>
+
+        <label>Designation</label>
+
+<select name="designation" required>
+
+    <option value="Manager" {% if employee[4] == "Manager" %}selected{% endif %}>Manager</option>
+
+    <option value="Developer" {% if employee[4] == "Developer" %}selected{% endif %}>Developer</option>
+
+    <option value="Analyst" {% if employee[4] == "Analyst" %}selected{% endif %}>Analyst</option>
+
+    <option value="HR Executive" {% if employee[4] == "HR Executive" %}selected{% endif %}>HR Executive</option>
+
+    <option value="Accountant" {% if employee[4] == "Accountant" %}selected{% endif %}>Accountant</option>
+
+</select>
+
+        <label>Salary</label>
+        <input type="number" name="salary" value="{{ employee[5] }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ employee[6] }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ employee[7] }}" required>
+
+        <label>Address</label>
+        <textarea name="address">{{ employee[8] }}</textarea>
+
+        <label>Joining Date</label>
+        <input type="date" name="joining" value="{{ employee[9] }}" required>
+
+        <br><br>
+
+        <button type="submit" class="save-btn">
+            Update Employee
+        </button>
+
+        <a href="/view" class="back-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h1>Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="stat-card">
+            <h2>Total Employees</h2>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Departments</h2>
+            <p>{{ departments }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Highest Salary</h2>
+            <p>₹{{ highest }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Lowest Salary</h2>
+            <p>₹{{ lowest }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Average Salary</h2>
+            <p>₹{{ average }}</p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <center>
+        <a href="/home" class="btn view">🏠 Back to Home</a>
+    </center>
+
+</div>
+
+</body>
+</html>
