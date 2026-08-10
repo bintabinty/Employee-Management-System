@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | Employee Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><nav class="navbar">
+<a class="brand" href="{{ url_for('home') }}">
+<span class="brand-mark">EMS</span>
+<span class="brand-text">Employee Management<small>HR MANAGEMENT PORTAL</small></span>
+</a><div class="nav-links">
+<a class="" href="{{ url_for('home') }}">⌂ Home</a>
+<a class="" href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+<a class="" href="{{ url_for('add_employee') }}">+ Add Employee</a>
+<a class="active" href="{{ url_for('view_employees') }}">♙ Employees</a>
+<a class="" href="{{ url_for('search_employee') }}">⌕ Search</a>
+<a class="" href="{{ url_for('statistics') }}">◔ Statistics</a>
+<a class="" href="{{ url_for('about') }}">i About</a>
+<a class="nav-logout" href="{{ url_for('logout') }}">↪ Logout</a></div></nav></header>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>Employee Profile</h1>
+            <p>Detailed employee information.</p>
+        </div>
+    </div>
+
+    {% if employee %}
+    <section class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">♙</div>
+            <div>
+                <h2>{{ employee[1] }}</h2>
+                <p>{{ employee[4] }} • {{ employee[3] }} • Employee ID {{ employee[0] }}</p>
+            </div>
+        </div>
+
+        <div class="profile-details">
+            <div class="profile-item"><span>Employee ID</span><strong>{{ employee[0] }}</strong></div>
+            <div class="profile-item"><span>Gender</span><strong>{{ employee[2] }}</strong></div>
+            <div class="profile-item"><span>Department</span><strong>{{ employee[3] }}</strong></div>
+            <div class="profile-item"><span>Designation</span><strong>{{ employee[4] }}</strong></div>
+            <div class="profile-item"><span>Salary</span><strong>₹{{ employee[5] }}</strong></div>
+            <div class="profile-item"><span>Phone</span><strong>{{ employee[6] }}</strong></div>
+            <div class="profile-item"><span>Email</span><strong>{{ employee[7] }}</strong></div>
+            <div class="profile-item"><span>Joining Date</span><strong>{{ employee[9] }}</strong></div>
+            <div class="profile-item" style="grid-column:1/-1;border-right:0;">
+                <span>Address</span><strong>{{ employee[8] }}</strong>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('edit_employee', emp_id=employee[0]) }}" class="primary-btn">Edit Employee</a>
+            <a href="{{ url_for('view_employees') }}" class="secondary-btn">Back to Employees</a>
+        </div>
+    </section>
+    {% else %}
+    <section class="table-card">
+        <div class="empty-state">
+            <div class="empty-icon">!</div>
+            <h3>Employee Not Found</h3>
+            <p>The requested employee record does not exist.</p>
+            <br>
+            <a href="{{ url_for('view_employees') }}" class="secondary-btn">Back to Employees</a>
+        </div>
+    </section>
+    {% endif %}
+</main>
+</body>
+</html>

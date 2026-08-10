@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><nav class="navbar">
+<a class="brand" href="{{ url_for('home') }}">
+<span class="brand-mark">EMS</span>
+<span class="brand-text">Employee Management<small>HR MANAGEMENT PORTAL</small></span>
+</a><div class="nav-links">
+<a class="" href="{{ url_for('home') }}">⌂ Home</a>
+<a class="active" href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+<a class="" href="{{ url_for('add_employee') }}">+ Add Employee</a>
+<a class="" href="{{ url_for('view_employees') }}">♙ Employees</a>
+<a class="" href="{{ url_for('search_employee') }}">⌕ Search</a>
+<a class="" href="{{ url_for('statistics') }}">◔ Statistics</a>
+<a class="" href="{{ url_for('about') }}">i About</a>
+<a class="nav-logout" href="{{ url_for('logout') }}">↪ Logout</a></div></nav></header>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>Dashboard</h1>
+            <p>A quick overview of your employee data.</p>
+        </div>
+        <div class="heading-actions">
+            <a class="primary-btn" href="{{ url_for('add_employee') }}">＋ Add Employee</a>
+            <a class="secondary-btn" href="{{ url_for('view_employees') }}">View Employees</a>
+        </div>
+    </div>
+
+    <section class="stat-grid">
+        <article class="stat-card">
+            <div class="stat-top"><span>Workforce</span><span class="stat-icon">♙</span></div>
+            <h3>Total Employees</h3>
+            <div class="stat-value">{{ total }}</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top"><span>Structure</span><span class="stat-icon">⌘</span></div>
+            <h3>Departments</h3>
+            <div class="stat-value">{{ departments }}</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top"><span>Maximum</span><span class="stat-icon">↑</span></div>
+            <h3>Highest Salary</h3>
+            <div class="stat-value">₹{{ highest }}</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top"><span>Minimum</span><span class="stat-icon">↓</span></div>
+            <h3>Lowest Salary</h3>
+            <div class="stat-value">₹{{ lowest }}</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top"><span>Overall</span><span class="stat-icon">₹</span></div>
+            <h3>Average Salary</h3>
+            <div class="stat-value">₹{{ average }}</div>
+        </article>
+    </section>
+
+    <div class="stats-note">
+        These figures are calculated directly from the employee CSV data currently stored in the system.
+    </div>
+</main>
+<footer class="site-footer">Employee Management System</footer>
+</body>
+</html>
