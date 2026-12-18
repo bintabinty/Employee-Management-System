@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><nav class="navbar">
+<a class="brand" href="{{ url_for('home') }}">
+<span class="brand-mark">EMS</span>
+<span class="brand-text">Employee Management<small>HR MANAGEMENT PORTAL</small></span>
+</a><div class="nav-links">
+<a class="" href="{{ url_for('home') }}">⌂ Home</a>
+<a class="" href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+<a class="" href="{{ url_for('add_employee') }}">+ Add Employee</a>
+<a class="" href="{{ url_for('view_employees') }}">♙ Employees</a>
+<a class="" href="{{ url_for('search_employee') }}">⌕ Search</a>
+<a class="" href="{{ url_for('statistics') }}">◔ Statistics</a>
+<a class="active" href="{{ url_for('about') }}">i About</a>
+<a class="nav-logout" href="{{ url_for('logout') }}">↪ Logout</a></div></nav></header>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>About EMS</h1>
+            <p>A simple employee management portal built with Python and Flask.</p>
+        </div>
+    </div>
+
+    <section class="about-card">
+        <div class="about-hero">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="about-logo" alt="EMS logo">
+            <div>
+                <h2>Employee Management System</h2>
+                <p>
+                    EMS provides a clean interface for maintaining employee records using
+                    Flask, HTML, CSS and a CSV file as the data source.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-grid">
+            <div class="info-box">
+                <h3>Core Features</h3>
+                <ul>
+                    <li>Password-protected administrator login (hashed password)</li>
+                    <li>Employee record creation</li>
+                    <li>Employee listing and profile view</li>
+                    <li>Search by employee ID or name</li>
+                    <li>Edit and delete employee records</li>
+                    <li>Department-wise employee view</li>
+                    <li>Dashboard and salary statistics</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Technologies Used</h3>
+                <ul>
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>Jinja Templates</li>
+                    <li>CSV File Handling</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="site-footer">Employee Management System</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | Employees</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><nav class="navbar">
+<a class="brand" href="{{ url_for('home') }}">
+<span class="brand-mark">EMS</span>
+<span class="brand-text">Employee Management<small>HR MANAGEMENT PORTAL</small></span>
+</a><div class="nav-links">
+<a class="" href="{{ url_for('home') }}">⌂ Home</a>
+<a class="" href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+<a class="" href="{{ url_for('add_employee') }}">+ Add Employee</a>
+<a class="active" href="{{ url_for('view_employees') }}">♙ Employees</a>
+<a class="" href="{{ url_for('search_employee') }}">⌕ Search</a>
+<a class="" href="{{ url_for('statistics') }}">◔ Statistics</a>
+<a class="" href="{{ url_for('about') }}">i About</a>
+<a class="nav-logout" href="{{ url_for('logout') }}">↪ Logout</a></div></nav></header>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>Employees</h1>
+            <p>View and manage all employee records.</p>
+        </div>
+        <div class="heading-actions">
+            <a href="{{ url_for('add_employee') }}" class="primary-btn">＋ Add Employee</a>
+        </div>
+    </div>
+
+    <section class="table-card">
+        {% if employees %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Salary</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Joining Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td><span class="badge">{{ employee[0] }}</span></td>
+                        <td class="employee-name">{{ employee[1] }}</td>
+                        <td>{{ employee[2] }}</td>
+                        <td>{{ employee[3] }}</td>
+                        <td>{{ employee[4] }}</td>
+                        <td>₹{{ employee[5] }}</td>
+                        <td>{{ employee[6] }}</td>
+                        <td>{{ employee[7] }}</td>
+                        <td>{{ employee[9] }}</td>
+                        <td>
+                            <div class="action-group">
+                                <a href="{{ url_for('employee_profile', emp_id=employee[0]) }}" class="action-btn view-btn">View</a>
+                                <a href="{{ url_for('edit_employee', emp_id=employee[0]) }}" class="action-btn edit-btn">Edit</a>
+                                <form method="POST" action="{{ url_for('delete_employee', emp_id=employee[0]) }}"
+                                      style="display:inline; margin:0;"
+                                      onsubmit="return confirm('Delete this employee?')">
+                                    <button type="submit" class="action-btn delete-btn"
+                                            style="border:0; cursor:pointer; font:inherit;">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">♙</div>
+            <h3>No employees yet</h3>
+            <p>Add your first employee to start managing records.</p>
+            <br>
+            <a href="{{ url_for('add_employee') }}" class="primary-btn">＋ Add Employee</a>
+        </div>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>

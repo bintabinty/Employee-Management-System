@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><nav class="navbar">
+<a class="brand" href="{{ url_for('home') }}">
+<span class="brand-mark">EMS</span>
+<span class="brand-text">Employee Management<small>HR MANAGEMENT PORTAL</small></span>
+</a><div class="nav-links">
+<a class="" href="{{ url_for('home') }}">⌂ Home</a>
+<a class="" href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+<a class="" href="{{ url_for('add_employee') }}">+ Add Employee</a>
+<a class="" href="{{ url_for('view_employees') }}">♙ Employees</a>
+<a class="active" href="{{ url_for('search_employee') }}">⌕ Search</a>
+<a class="" href="{{ url_for('statistics') }}">◔ Statistics</a>
+<a class="" href="{{ url_for('about') }}">i About</a>
+<a class="nav-logout" href="{{ url_for('logout') }}">↪ Logout</a></div></nav></header>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>Search Employee</h1>
+            <p>Search by employee ID or employee name.</p>
+        </div>
+    </div>
+
+    <section class="search-card">
+        <form method="POST" class="search-form">
+            <input class="search-input" type="text" name="keyword"
+                   placeholder="Enter Employee ID or Name" required>
+            <button type="submit" class="primary-btn">⌕ Search</button>
+        </form>
+    </section>
+
+    {% if employees %}
+    <section class="table-card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Salary</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td><span class="badge">{{ employee[0] }}</span></td>
+                        <td class="employee-name">{{ employee[1] }}</td>
+                        <td>{{ employee[3] }}</td>
+                        <td>{{ employee[4] }}</td>
+                        <td>₹{{ employee[5] }}</td>
+                        <td>
+                            <a href="{{ url_for('employee_profile', emp_id=employee[0]) }}"
+                               class="action-btn view-btn">View Profile</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% elif request.method == "POST" %}
+    <section class="table-card">
+        <div class="empty-state">
+            <div class="empty-icon">⌕</div>
+            <h3>No matching employee found</h3>
+            <p>Try searching with another employee ID or name.</p>
+        </div>
+    </section>
+    {% endif %}
+</main>
+</body>
+</html>

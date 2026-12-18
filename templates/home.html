@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><nav class="navbar">
+<a class="brand" href="{{ url_for('home') }}">
+<span class="brand-mark">EMS</span>
+<span class="brand-text">Employee Management<small>HR MANAGEMENT PORTAL</small></span>
+</a><div class="nav-links">
+<a class="active" href="{{ url_for('home') }}">⌂ Home</a>
+<a class="" href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+<a class="" href="{{ url_for('add_employee') }}">+ Add Employee</a>
+<a class="" href="{{ url_for('view_employees') }}">♙ Employees</a>
+<a class="" href="{{ url_for('search_employee') }}">⌕ Search</a>
+<a class="" href="{{ url_for('statistics') }}">◔ Statistics</a>
+<a class="" href="{{ url_for('about') }}">i About</a>
+<a class="nav-logout" href="{{ url_for('logout') }}">↪ Logout</a></div></nav></header>
+<main class="page-shell">
+    <section class="home-hero">
+        <h1>Employee Management System</h1>
+        <p>Manage employee information, departments and workforce statistics from one central portal.</p>
+        <span class="hero-user">● Signed in as {{ session['user'] }}</span>
+    </section>
+
+    <div class="section-title">
+        <div>
+            <h2>Employee Management</h2>
+            <p>Quick access to the main employee operations.</p>
+        </div>
+    </div>
+
+    <section class="feature-grid">
+        <a class="feature-card" href="{{ url_for('dashboard') }}">
+            <div class="feature-icon">▦</div>
+            <h3>Dashboard</h3>
+            <p>View workforce and salary summary.</p>
+        </a>
+
+        <a class="feature-card" href="{{ url_for('add_employee') }}">
+            <div class="feature-icon">＋</div>
+            <h3>Add Employee</h3>
+            <p>Create a new employee record.</p>
+        </a>
+
+        <a class="feature-card" href="{{ url_for('view_employees') }}">
+            <div class="feature-icon">♙</div>
+            <h3>Employees</h3>
+            <p>View, edit and manage employee records.</p>
+        </a>
+
+        <a class="feature-card" href="{{ url_for('search_employee') }}">
+            <div class="feature-icon">⌕</div>
+            <h3>Search Employee</h3>
+            <p>Find an employee by ID or name.</p>
+        </a>
+
+        <a class="feature-card" href="{{ url_for('statistics') }}">
+            <div class="feature-icon">◔</div>
+            <h3>Statistics</h3>
+            <p>Review workforce and salary insights.</p>
+        </a>
+
+        <a class="feature-card" href="{{ url_for('about') }}">
+            <div class="feature-icon">i</div>
+            <h3>About EMS</h3>
+            <p>Learn about the project and technologies.</p>
+        </a>
+    </section>
+
+    <div class="section-title">
+        <div>
+            <h2>Departments</h2>
+            <p>Browse employees by department.</p>
+        </div>
+    </div>
+
+    <section class="department-grid">
+        <a class="department-card" href="{{ url_for('department', dept='IT') }}">
+            <span class="department-icon">⌘</span> IT
+        </a>
+        <a class="department-card" href="{{ url_for('department', dept='HR') }}">
+            <span class="department-icon">♙</span> HR
+        </a>
+        <a class="department-card" href="{{ url_for('department', dept='Finance') }}">
+            <span class="department-icon">₹</span> Finance
+        </a>
+        <a class="department-card" href="{{ url_for('department', dept='Sales') }}">
+            <span class="department-icon">↗</span> Sales
+        </a>
+    </section>
+</main>
+
+<footer class="site-footer">Employee Management System • Python • Flask • HTML • CSS • CSV</footer>
+</body>
+</html>
